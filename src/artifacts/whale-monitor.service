@@ -1,0 +1,16 @@
+[Unit]
+Description=USDT Whale Monitor (TRON / TRC20, Tronscan -> Telegram)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=whale
+WorkingDirectory=/opt/whale-monitor
+EnvironmentFile=/opt/whale-monitor/.env
+ExecStart=/opt/whale-monitor/.venv/bin/python /opt/whale-monitor/monitor.py
+Restart=always
+RestartSec=15
+
+[Install]
+WantedBy=multi-user.target
